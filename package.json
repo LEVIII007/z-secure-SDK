@@ -4,9 +4,9 @@
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
   "scripts": {
-    "build": "tsc && mv dist/* ./ && rmdir dist",
-    "start": "node dist/index.js",
-    "dev": "nodemon --watch src --exec ts-node src/index.ts",
+    "build": "node init && tsc && mv dist/* ./ && rmdir dist",
+    "start": "node init && node dist/index.js",
+    "dev": "node init && nodemon --watch src --exec ts-node src/index.ts",
     "test": "jest"
   },
   "files": [
@@ -36,7 +36,8 @@
     "url": "https://github.com/LEVIII007/z-secure-SDK.git/issues"
   },
   "dependencies": {
-    "axios": "^1.7.9"
+    "axios": "^1.7.9",
+    "node-fetch": "^3.3.2"
   },
   "devDependencies": {
     "@types/node": "^22.10.2",
